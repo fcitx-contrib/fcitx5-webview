@@ -130,6 +130,14 @@ void WebviewCandidateWindow::set_accent_color() const {
     }
 }
 
+void WebviewCandidateWindow::apply_app_appearance(
+    const AppAppearance &appearance) {
+    if (app_appearance_ == appearance) {
+        return;
+    }
+    app_appearance_ = appearance;
+}
+
 void WebviewCandidateWindow::set_candidates(std::vector<Candidate> candidates,
                                             int highlighted,
                                             scroll_state_t scroll_state,
@@ -159,7 +167,9 @@ void WebviewCandidateWindow::answer_actions(
 
 #ifndef __APPLE__
 void WebviewCandidateWindow::set_theme(theme_t theme) const {
-    invoke_js("setTheme", theme);
+    invoke_js("setTheme", theme, app_appearance_.appId,
+              app_appearance_.appearance, app_appearance_.theme,
+              app_appearance_.vibrancy, app_appearance_.contrast);
 }
 #endif
 

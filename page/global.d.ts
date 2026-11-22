@@ -152,7 +152,7 @@ declare global {
     updateInputPanel: (preCaret: [string, number][], hasCaret: boolean, postCaret: [string, number][], auxUp: [string, number][], auxDown: [string, number][]) => void
     hidePanel: () => void
     resize: (new_epoch: number, dx: number, dy: number, dragging: boolean, hasContextmenu: boolean) => void
-    setTheme: (theme: 0 | 1 | 2) => void
+    setTheme: typeof import('./theme').setTheme
     setAccentColor: (color: number | null | string) => void
     setStyle: (style: string) => void
     setWritingMode: (mode: WRITING_MODE) => void
