@@ -6,4 +6,4 @@ allowBuilds:
 
 overrides:
   # https://github.com/mischnic/json-sourcemap/issues/2
-  '@mischnic/json-sourcemap>@lezer/lr': '1.4.13'
+  '@mischnic/json-sourcemap>@lezer/lr': '1.4.14'
